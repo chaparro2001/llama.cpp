@@ -2138,11 +2138,13 @@ int main(int argc, char ** argv) {
                     fprintf(stderr, "llama-bench: benchmark %d/%zu: depth run %d/%d\n", params_idx, params_count,
                             i + 1, params.reps);
                 }
+                llama_set_skip_compute(ctx, true);
                 bool res = test_prompt(ctx, t.n_depth, t.n_batch, t.n_threads);
                 if (!res) {
                     fprintf(stderr, "%s: error: failed to run depth\n", __func__);
                     exit(1);
                 }
+                llama_set_skip_compute(ctx, false);
             }
 
             uint64_t t_start = get_time_ns();
