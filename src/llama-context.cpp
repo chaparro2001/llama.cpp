@@ -429,14 +429,14 @@ void llama_context::synchronize() {
 
     // add the evaluation to the stats
     if (n_queued_tokens == 1) {
-        if (!cparams.no_perf) {
+        //if (!cparams.no_perf) {
             t_eval_us += ggml_time_us() - t_compute_start_us;
-        }
+        //}
         n_eval++;
     } else if (n_queued_tokens > 1) {
-        if (!cparams.no_perf) {
+        //if (!cparams.no_perf) {
             t_p_eval_us += ggml_time_us() - t_compute_start_us;
-        }
+        //}
         n_p_eval += n_queued_tokens;
     }
 

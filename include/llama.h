@@ -373,8 +373,28 @@ extern "C" {
     } llama_logit_bias;
 
     typedef struct llama_sampler_chain_params {
-        bool no_perf; // whether to measure performance timings
+        bool no_perf; // si se deben medir los tiempos de rendimiento
     } llama_sampler_chain_params;
+
+    // performance timing information
+    struct llama_timings {
+        // ms == milliseconds
+        double t_start_ms;  // absolute start time
+        double t_end_ms;
+        double t_load_ms;   // time needed for loading the model
+        double t_p_eval_ms; // time needed for processing the prompt
+        double t_eval_ms;   // time needed for generating tokens
+        double t_sample_ms; // time needed for sampling in ms
+
+
+        int32_t n_p_eval;   // number of prompt tokens
+        int32_t n_eval;     // number of generated tokens
+        int32_t n_reused;   // number of times a ggml compute graph had been reused
+        int32_t n_sample;   // number of sampled tokens
+
+    };
+
+
 
     // used in chat template
     typedef struct llama_chat_message {
@@ -1328,6 +1348,9 @@ extern "C" {
     ///          llama_split_prefix(split_prefix, 64, "/models/ggml-model-q4_0-00002-of-00004.gguf", 2, 4) => split_prefix = "/models/ggml-model-q4_0"
     //  Returns the split_prefix length.
     LLAMA_API int llama_split_prefix(char * split_prefix, size_t maxlen, const char * split_path, int split_no, int split_count);
+
+    // Performance information
+    LLAMA_API double get_t_end_ms(void);
 
     // Print system information
     LLAMA_API const char * llama_print_system_info(void);

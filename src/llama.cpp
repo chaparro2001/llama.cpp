@@ -6,6 +6,8 @@
 #include "llama-model-loader.h"
 #include "llama-model-saver.h"
 #include "llama-model.h"
+#include "llama-context.h"
+#include "llama-sampling.h"
 
 #include "ggml.h"
 #include "ggml-backend.h"
@@ -39,7 +41,7 @@ const char * llama_flash_attn_type_name(enum llama_flash_attn_type flash_attn_ty
 
 struct llama_sampler_chain_params llama_sampler_chain_default_params() {
     struct llama_sampler_chain_params result = {
-        /*.no_perf                     =*/ true,
+        /*.no_perf                     =*/ false,
     };
 
     return result;
@@ -415,3 +417,23 @@ const char * llama_print_system_info(void) {
     return s.c_str();
 }
 
+double get_t_end_ms(void) {
+    //ctx->synchronize();
+    //struct llama_perf_context_data contextData =  ctx->perf_get_data();
+    //struct llama_perf_sampler_data perf_data = llama_perf_sampler(chain);
+
+    //struct llama_timings data = {
+        /*.t_start_ms  =*///contextData.t_start_ms,
+        /*.t_end_ms    =*///1.00 * ggml_time_ms(),
+        /*.t_load_ms   =*///contextData.t_load_ms,
+        /*.t_sample_ms =*///perf_data.t_sample_ms,
+        /*.t_p_eval_ms =*///contextData.t_p_eval_ms,
+        /*.t_eval_ms   =*///contextData.t_eval_ms,
+
+        /*.n_p_eval =*///contextData.n_p_eval,
+        /*.n_eval   =*///contextData.n_eval,
+        /*.n_reused =*///contextData.n_reused,
+        /*.n_sample =*///perf_data.n_sample,
+    //}
+    return 1.00 * ggml_time_ms();
+}
